@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KATA House Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+body,h1,h2,h3,h4,h5,h6 {font-family: "arial", sans-serif}
+
+body, html {
+  height: 100%;
+  line-height: 1.8;
+}
+
+/* Full height image header */
+.bgimg-1 {
+  background-position: center;
+  justify-content: center;
+  background-size: cover;
+  background-image: url("banner kata putih.jpg"); 
+  min-height: 100%;
+  filter: grayscale(10%);
+}
+
+.w3-bar .w3-button {
+  padding: 16px;
+}
+
+.product-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: 0.3s ease;
+  text-align: center;
+  max-width: 5000px;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.product-card:hover {
+  transform: translateY(-20px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* RESPONSIVE → STACK ON MOBILE */
+@media (max-width: 700px) {
+  .hero-banner {
+    height: 55vh;
+  }
+
+  .banner-overlay {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .banner-logo {
+    height: 70px;
+  }
+
+  .banner-logotype {
+    height: 55px;
+  }
+}  /* ← media query ditutup */
+
+
+</style>
+</head>
+<body>
+
+<!-- Navbar (sit on top) -->
+<div class="w3-top" style="background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);padding: 15px 25px; display: flex;
+      justify-content: space-between;">
+  
+  <div class="logo" 
+       style="
+        font-size: 22px;
+        font-weight: bold;">
+        
+    <img src="Kuning bg biru tua 1 1.jpg" style="max-height: auto; max-width: 40px; border-radius: 10px" align="center"> <font color="#464697"> KATA HOUSE </font> </div>
+ 
+    <!-- Right-sided navbar links -->
+    <div class="w3-right w3-hide-small">
+      <a href="page home about contact.html#home" class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px"> Home</a>
+      <a href="page home about contact.html#team" class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px"> About</a>
+      <div class="w3-dropdown-hover w3-hide-small">
+      <button class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px;">
+      Products <i class="fa fa-caret-down"></i>
+      </button>
+    <div class="w3-dropdown-content w3-bar-block w3-card" style="border-radius: 12px;">
+    <a href="page product.html#artprint" class="w3-bar-item w3-button">Art Prints</a>
+    <a href="page product.html#keychain" class="w3-bar-item w3-button">Keychains</a>
+    <a href="page product.html#stickers" class="w3-bar-item w3-button">Stickers</a>
+    <a href="page product.html#button-pins" class="w3-bar-item w3-button">button-pins</a>
+  </div>
+</div>
+      <a href="page home about contact.html#contact" class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px"> Contact</a>
+    </div>
+    <!-- Hide right-floated links on small screens and replace them with a menu icon -->
+
+    <a href="javascript:void(0)" class="w3-bar-item w3-button w3-right w3-hide-large w3-hide-medium w3-hover-pink" onclick="w3_open()" style="border-radius: 5px">
+      <i class="fa fa-bars"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Sidebar on small screens when clicking the menu icon -->
+<nav class="w3-sidebar w3-bar-block w3-blur w3-card w3-animate-left w3-hide-medium w3-hide-large" style="display:none; z-index:10000" id="mySidebar">
+  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-large w3-padding-16">Close ×</a>
+  <a href="page home about contact.html#home" onclick="w3_close()" class="w3-bar-item w3-button">Home</a>
+  <a href="page home about contact.html#about" onclick="w3_close()" class="w3-bar-item w3-button">About</a>
+  <button onclick="toggleProductMenu()" class="w3-bar-item w3-button w3-left-align">
+  Products <i class="fa fa-caret-down"></i>
+  </button>
+  <div id="productDropdown" class="w3-hide w3-white w3-card">
+  <a href="page product.html#artprint" onclick="w3_close()" class="w3-bar-item w3-button">
+    Art Prints
+  </a>
+  <a href="page product.html#keychain" onclick="w3_close()" class="w3-bar-item w3-button">
+    Keychains
+  </a>
+  <a href="page product.html#stickers" onclick="w3_close()" class="w3-bar-item w3-button">
+    Stickers
+  </a>
+  <a href="page product.html#button-pins" onclick="w3_close()" class="w3-bar-item w3-button">
+    button-pins
+  </a>
+</div>
+
+  <a href="page home about contact.html#contact" onclick="w3_close()" class="w3-bar-item w3-button">Contact</a>
+</nav>
+
+
+<!-- WRAPPER KHUSUS AGAR MASKOT ADA DI BAGIAN BAWAH KANAN SECTION -->
+<div style="position: relative;">
+
+<!-- products -->
+<div class="w3-container" style="padding:128px 16px;  background: linear-gradient(#ffff,#4b37c2,#ffff)" id="artprint">
+  <h1 class="w3-center section-title" style="color: black"><b>Products</b></h1>
+  <p class="w3-center section-subtitle" style="color: white">Artprints</p>
+  <br>
+
+  <!-- WRAPPER FLEX BIAR KETENGAH -->
+  <div class="w3-container" style="padding:20px 16px;" id="">
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: -10px;">
+  
+    <div class="w3-col l4 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('ado')" style="text-decoration: none;">
+        <img src="ado 43.jpg" alt="John" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Ado"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l4 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap;">
+        <a href="aaaaaa.html" onclick="selectProduct('frieren')" style="text-decoration: none;">
+        <img src="frieren 43.jpg" alt="Jane" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Happy Frieren"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l4 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('reze')" style="text-decoration: none;">
+        <img src="reze mrh 43.jpg" alt="Jane" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+            <h4 align="center">"mmmmm me like Reze"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MASKOT DI BAWAH KIRI SECTION -->
+<br>
+<br>
+ <div class="emote-wrapper left">
+ <div class="emote-card">
+    <img src="kata chibi hehehe.png" style="max-width:150px; transform: rotate(-10deg);" class="main">
+     <img src="kata chibi !!.png" style="max-width:150px; transform: rotate(+10deg);" class="hover">
+  </div>
+  </div>
+</div>
+
+<!-- WRAPPER KHUSUS AGAR MASKOT ADA DI BAGIAN BAWAH KANAN SECTION -->
+<div style="position: relative;">
+
+  <!-- Keychain products -->
+  <div class="w3-container" style="padding:128px 16px; background: linear-gradient(#ffff,#ff5381,#ffff)" id="keychain">
+  <h1 class="w3-center section-title" style="color: #464697"><b>Products</b></h1>
+  <p class="w3-center section-subtitle" style="color: black">Keychains</p>
+  <br>
+
+  <!-- WRAPPER FLEX BIAR KETENGAH -->
+  <div class="w3-container" style="padding:20px 16px;" id="">
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: -10px;">
+  
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('aigis')" style="text-decoration: none;">
+        <img src="ganci aigis.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Aigis"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('tachyon')" style="text-decoration: none;">
+        <img src="ganci tachyon.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Tachyon"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 10px; padding-top: 15px; padding-bottom: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('adoo')" style="text-decoration: none;">
+        <img src="ganci adoo.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Ado"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('sw')" style="text-decoration: none;">
+        <img src="ganci sw.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Spe-chan"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+<div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('mio')" style="text-decoration: none;">
+        <img src="ganci mio.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Mio"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+<div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('gs')" style="text-decoration: none;">
+        <img src="ganci gs.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Gold Ship"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+<div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('haru')" style="text-decoration: none;">
+        <img src="ganci haru.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Urara"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+<div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('yui')" style="text-decoration: none;">
+        <img src="ganci yui.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Yui"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('makoto')" style="text-decoration: none;">
+        <img src="ganci makoto.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Yuki"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('oguri')" style="text-decoration: none;">
+        <img src="ganci oguri.png" alt="John" style="width:100%; border-radius: 10px;">
+        <div class="w3-container">
+          <h4 align="center">"Oguri"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+ 
+ <!-- MASKOT DI BAWAH KANAN SECTION -->
+ <br>
+ <br>
+  <div class="emote-wrapper right">
+  <div class="emote-card">
+    <img src="kata segitiga.png" style="max-width:150px; transform: rotate(+10deg);" class="main">
+    <img src="kata chibi hehehe.png" style="max-width:150px; transform: rotate(-10deg);"  class="hover">
+  </div>
+  </div>
+</div>
+
+<!-- WRAPPER KHUSUS AGAR MASKOT ADA DI BAGIAN BAWAH KANAN SECTION -->
+<div style="position: relative;">
+
+<!-- products -->
+<div class="w3-container" style="padding:128px 16px;  background: linear-gradient(#ffff,#ede5be,#ffff)" id="stickers">
+  <h1 class="w3-center section-title" style="color: black"><b>Products</b></h1>
+  <p class="w3-center section-subtitle" style="color: #ff5381">Stickers</p>
+  <br>
+
+  <!-- WRAPPER FLEX BIAR KETENGAH -->
+  <div class="w3-container" style="padding:20px 16px;" id="">
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: -10px;">
+  
+    <div class="w3-col l3 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('ffrieren')" style="text-decoration: none;">
+        <img src="stcikerpack ffrieren.jpg" alt="John" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Stickes Pack Frieren"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l3 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap;">
+        <a href="aaaaaa.html" onclick="selectProduct('BOCHI')" style="text-decoration: none;">
+        <img src="stickerpack BOCHI.jpg" alt="Jane" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Stickes Pack Bocchi"</h4>
+        </div>
+      </div>
+      </a>  
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MASKOT DI BAWAH KIRI SECTION -->
+<br>
+<br>
+  <div class="emote-wrapper left">
+  <div class="emote-card">
+    <img src="kata chibi !!.png" style="max-width:150px; transform: rotate(-10deg);" class="main">
+     <img src="kata segitiga.png" style="max-width:150px; transform: rotate(+10deg);" class="hover">
+  </div>
+  </div>
+</div>
+
+<!-- WRAPPER KHUSUS AGAR MASKOT ADA DI BAGIAN BAWAH KANAN SECTION -->
+<div style="position: relative;">
+
+<!-- products -->
+<div class="w3-container" style="padding:128px 16px;  background: linear-gradient(#ffff,#4b37c2,#ffff)" id="button-pins">
+  <h1 class="w3-center section-title" style="color: black"><b>Products</b></h1>
+  <p class="w3-center section-subtitle" style="color: white">Button Pins</p>
+  <br>
+
+  <!-- WRAPPER FLEX BIAR KETENGAH -->
+  <div class="w3-container" style="padding:20px 16px;" id="">
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: -10px;">
+  
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('miku')" style="text-decoration: none;">
+        <img src="miku_4.4cm.png" alt="John" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Button Pins Miku"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap;">
+        <a href="aaaaaa.html" onclick="selectProduct('teto')" style="text-decoration: none;">
+        <img src="teto_4.4cm.png" alt="Jane" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Button Pins Teto"</h4>
+        </div>
+      </div>
+      </a>  
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('neru')" style="text-decoration: none;">
+        <img src="neru_4.4cm.png" alt="John" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Button Pins Neru"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('rin')" style="text-decoration: none;">
+        <img src="rin_4.4cm.png" alt="John" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Button Pins Rin"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <div class="w3-col l2 m6 w3-margin-bottom">
+      <div class="w3-card product-card" style="max-width: 5000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 10px 0px rgba(0,0,0,0.1); margin: 10px; display: flex; justify-content: center; flex: wrap">
+        <a href="aaaaaa.html" onclick="selectProduct('len')" style="text-decoration: none;">
+        <img src="len_4.4cm.png" alt="John" style="width:100%; border-radius: 10px">
+        <div class="w3-container">
+          <h4 align="center">"Button Pins Len"</h4>
+        </div>
+      </div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MASKOT DI BAWAH KIRI SECTION -->
+<br>
+<br>
+  <div class="emote-wrapper right">
+  <div class="emote-card">
+    <img src="kata chibi hehehe.png" style="max-width:150px; transform: rotate(-10deg);" class="main">
+     <img src="kata chibi !!.png" style="max-width:150px; transform: rotate(+10deg);" class="hover">
+  </div>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+<footer class="w3-bottom" style="background: #464697 ; opacity: 0.92;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);padding: 0px 15px; display: flex;">
+  
+  <div class="copyright" style="color: white; font-size: 15px" >© KATA HOUSE STUDIO.</div>
+  <font style="color: white; font-size: 15px"></font>
+</footer>
+ 
+ <style>
+  .section-title {
+  margin: 0;
+  font-size: 50px;
+  margin-top: 15px;
+  margin-bottom: 0px;
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+  .w3-top {
+  z-index: 1000;
+}
+  .emote-card {
+  position: relative; /* ⬅️ ini RELATIVE KHUSUS UNTUK IMG ABSOLUTE DI DALAM */
+  width: 150px;       /* ⬅️ FIX ukuran */
+  height: 150px;
+  overflow: visible;
+}
+
+.emote-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .25s ease;
+  cursor: grab;
+}
+
+/* default: main image tampak */
+.emote-card img.main { opacity: 1; }
+
+/* hover image hidden dulu */
+.emote-card img.hover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.emote-card:hover img.main {
+  opacity: 0;
+}
+
+.emote-card:hover img.hover {
+  opacity: 1;
+}
+
+.w3-row-padding > .w3-col {
+    padding: 0 16px;
+}
+
+/* WRAPPER → NGATUR POSISI KIRI / KANAN */
+.emote-wrapper {
+  position: absolute;
+  bottom: 0;
+  padding: 40px 20px;
+  z-index: 0;
+}
+
+.emote-wrapper.left {
+  left: 20px;
+}
+
+.emote-wrapper.right {
+  right: 20px;
+}
+
+.w3-dropdown-content .w3-bar-item {
+  border-radius: 10px; 
+}
+
+.w3-dropdown-content .w3-bar-item:hover {
+  background-color: #e6456f !important;
+  color: white !important;
+}
+   
+ </style>
+ 
+<script>
+function toggleProductMenu() {
+  document.getElementById("productDropdown").classList.toggle("w3-hide");
+}
+
+function selectProduct(key) {
+  sessionStorage.setItem("selectedProduct", key);
+}
+// Modal Image Gallery
+function onClick(element) {
+  document.getElementById("img01").src = element.src;
+  document.getElementById("modal01").style.display = "block";
+  var captionText = document.getElementById("caption");
+  captionText.innerHTML = element.alt;
+}
+
+
+// Toggle between showing and hiding the sidebar when clicking the menu icon
+var mySidebar = document.getElementById("mySidebar");
+
+function w3_open() {
+  if (mySidebar.style.display === 'block') {
+    mySidebar.style.display = 'none';
+  } else {
+    mySidebar.style.display = 'block';
+  }
+}
+
+// Close the sidebar with the close button
+function w3_close() {
+    mySidebar.style.display = "none";
+}
+</script>
+
+</body>
+</html>

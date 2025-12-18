@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KATA House Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body,h1,h2,h3,h4,h5,h6 {font-family: "arial", sans-serif}
+body, html { height: 100%; line-height: 1.8; }
+
+/* Full height image header */
+.bgimg-1 {
+  background-position: center; justify-content: center; background-size: cover; background-image: url("banner kata putih.jpg"); 
+  min-height: 100%; filter: grayscale(10%);
+}
+
+.w3-bar .w3-button { padding: 16px; }
+
+.product-card {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: 0.3s ease;
+}
+.product-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .25s ease;
+  border-radius: 15px;
+}
+.product-card img.main { opacity: 1; }
+.product-card img.hover { opacity: 0; pointer-events: none; }
+.product-card:hover img.main { opacity: 0; }
+.product-card:hover img.hover { opacity: 1; }
+
+.w3-row-padding > .w3-col { padding: 0 16px; }
+
+.img-banner {
+  max-width: 200px;  /* maksimal lebar */
+  width: 100%;       /* responsive, mengecil jika container kecil */
+  height: auto;      /* tetap proporsional */
+}
+
+.w3-large-quote {
+  color:#ff5381;
+  font-weight:bold; 
+  margin-top:60px;
+}
+
+.img-logo-banner {
+  max-width:360px; 
+  width: 100%;
+  height:auto;
+}
+
+.logo-container-banner {
+  position:absolute; 
+  top:60%; 
+  width:100%;
+}
+
+
+.w3-dropdown-content .w3-bar-item {
+  border-radius: 10px;
+}
+
+.w3-dropdown-content .w3-bar-item:hover {
+  background-color: #e6456f !important;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .img-logo-banner {max-width: 260px}
+  .w3-large-quote {margin-top: 30px; }
+  .img-banner {max-width: 130px; }
+  .hero-banner { height: 55vh; }
+  .banner-overlay { flex-direction: column; gap: 12px; }
+  .banner-logo { height: 70px; }
+  .banner-logotype { height: 55px; }
+  .nav-btn { border-radius: 20px; padding: 10px 16px; display: inline-block; transition: 0.3s; }
+  .nav-btn:hover { background-color: #ff5381; color: white; }
+  .product-card { max-width: 100%; }\
+}
+
+/* Side by side img for About top */
+.img { width: 100%; max-width: 400px; height: auto; object-fit: cover; vertical-align: middle; }
+.wrapper { padding: 0 25px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 5rem; }
+.profile { order: 2; }
+.intro { order: 1; flex: 1; }
+
+/* About bottom layout vertical */
+.wrapper-bottom { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+
+.social-icons a {
+  color: inherit;
+  text-decoration: none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="w3-top" style="background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 20px rgba(0,0,0,0.1);padding: 15px 25px; display: flex; justify-content: space-between;">
+  <div class="logo" style="font-size: 22px; font-weight: bold;">
+    <img src="Kuning bg biru tua 1 1.jpg" style="max-height: auto; max-width: 40px; border-radius: 10px" align="center"> 
+    <font color="#464697"> KATA HOUSE </font>
+  </div>
+  <div class="w3-right w3-hide-small">
+    <a href="#home" class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px"> Home</a>
+    <a href="#about" class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px"> About</a>
+    <div class="w3-dropdown-hover w3-hide-small">
+      <button class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px;">
+      Products <i class="fa fa-caret-down"></i>
+      </button>
+    <div class="w3-dropdown-content w3-bar-block w3-card" style="border-radius: 12px;">
+    <a href="page product.html#artprint" class="w3-bar-item w3-button">Art Prints</a>
+    <a href="page product.html#keychain" class="w3-bar-item w3-button">Keychains</a>
+    <a href="page product.html#stickers" class="w3-bar-item w3-button">Stickers</a>
+    <a href="page product.html#button-pins" class="w3-bar-item w3-button">button-pins</a>
+  </div>
+</div>
+    <a href="#contact" class="w3-bar-item w3-button w3-hover-pink" style="border-radius: 20px"> Contact</a>
+  </div>
+  <a href="javascript:void(0)" class="w3-bar-item w3-button w3-right w3-hide-large w3-hide-medium w3-hover-pink" onclick="w3_open()" style="border-radius: 5px" ><i class="fa fa-bars"></i></a>
+</div>
+
+<!-- Sidebar -->
+<nav class="w3-sidebar w3-bar-block w3-blur w3-card w3-animate-left w3-hide-medium w3-hide-large" style="display:none" id="mySidebar">
+  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-large w3-padding-16">Close ×</a>
+  <a href="#home" onclick="w3_close()" class="w3-bar-item w3-button">Home</a>
+  <a href="#team" onclick="w3_close()" class="w3-bar-item w3-button">About</a>
+  <button onclick="toggleProductMenu()" class="w3-bar-item w3-button w3-left-align">
+  Products <i class="fa fa-caret-down"></i>
+  </button>
+  <div id="productDropdown" class="w3-hide w3-white w3-card">
+  <a href="page product.html#artprint" onclick="w3_close()" class="w3-bar-item w3-button">
+    Art Prints
+  </a>
+  <a href="page product.html#keychain" onclick="w3_close()" class="w3-bar-item w3-button">
+    Keychains
+  </a>
+  <a href="page product.html#stickers" onclick="w3_close()" class="w3-bar-item w3-button">
+    Stickers
+  </a>
+  <a href="page product.html#button-pins" onclick="w3_close()" class="w3-bar-item w3-button">
+    button-pins
+  </a>
+</div>
+
+  <a href="#contact" onclick="w3_close()" class="w3-bar-item w3-button">Contact</a>
+</nav>
+
+<!-- Header -->
+<header class="bgimg-1 w3-display-container" id="home" style="position:relative; min-height: 100; display: flex; justify-content: center; align-items: center; text-align: center;">
+  <div style="position:relative">
+    <img class="img-logo-banner" src="Logotype outline small.png">
+  </div>
+  <div class="logo-container-banner">
+    <p class="w3-large-quote">"Draw Your Joy, Create Your Way."</p>
+  </div>
+  <div class="w3-display-bottomleft w3-text-grey w3-large" style="padding:24px 48px">
+    <i class="fa fa-facebook-official w3-hover-opacity"></i>
+    <i class="fa fa-instagram w3-hover-opacity"></i>
+    <i class="fa fa-snapchat w3-hover-opacity"></i>
+    <i class="fa fa-pinterest-p w3-hover-opacity"></i>
+    <i class="fa fa-twitter w3-hover-opacity"></i>
+    <i class="fa fa-linkedin w3-hover-opacity"></i>
+  </div>
+  <div class="w3-display-bottomright" style="padding:10px 20px">
+     <img class="img-banner" src="kata tongkat.png">
+  </div>
+</header>
+
+<!-- About KATA TOP (side-by-side) -->  
+<div class="w3-container" style="padding: 140px 16px; background: linear-gradient(#ffff,#ffff,#ede5be)" id="about">
+  <div class="w3-container" style="padding: 40px 16px; background: white; border-radius: 20px; box-shadow: 0 10px 0px lightgrey;">
+    <div class="wrapper"> 
+      <div class="profile">
+        <img class="img" src="kata origin.jpg" alt="" style="max-width: 600px; border-radius: 10px; margin-bottom: 20px">
+      </div>
+      <div class="intro">
+        <h1 style="text-align: center; color: #464697"><b><font size="+2">ABOUT KATA HOUSE</font></b></h1>
+        <p style="text-align: justify; font-size: 20px">
+          taken from the Japanese word “Kata” <b>(方)</b>, which means the way of doing something, and the English word “House”, meaning a place to gather, Kata House serves as a creative hub for designers and illustrators to nurture their dreams and bring their work to a wider market. With a strong commitment to quality and digital innovation, Kata House aims to empower creators to achieve their aspirations. By providing high-quality services, creative results, and collaborating with fellow creators and media partners, Kata House strives to expand networks and open new opportunities for everyone involved.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About KATA CONTACT(vertical) -->  
+<div class="w3-container" style="padding: 128px 16px; background: linear-gradient(#ede5be,#e2dead);" id="contact">
+  <div class="w3-container" style="padding: 40px 16px; background: white; border-radius: 20px; box-shadow: 0 10px 0px lightgrey; max-width: 800px; margin: 0 auto;">
+    <div class="wrapper-bottom"> 
+      <h1 style="color: #464697"><b>CONTACT</b></h1>
+
+      <p style="font-size: 20px; max-width:600px; margin: 0 auto">
+        feel free to send us a messages about our products, commissions, collaborations, or general inquiries. the fastest way to reach us is through our instagram <font color="#464697" ><b>@kata.housee</b></font>
+      </p>
+
+      <div class="profile">
+        <img class="img" src="theia paper.png" alt="" style="max-width: 300px; border-radius: 10px; margin: 20px 0">
+      </div>
+
+      <div style="text-align:center;">
+        <p style="font-size:20px; margin-bottom:15px;">
+         Dont forget to follow us!! ✌️
+        </p>
+
+        <div class="social-icons" style="display:flex; gap:15px; justify-content:center; margin-bottom: 20px">
+        <a href="https://www.facebook.com/people/Kata-House/61577765922641/" target="_blank">
+          <i class="fa fa-facebook-official w3-hover-opacity w3-xxlarge"></i>
+        </a>
+        <a href="https://www.instagram.com/kata.housee" target="_blank">
+          <i class="fa fa-instagram w3-hover-opacity w3-xxlarge"></i>
+        </a>
+        <a href="https://x.com/katahouse_id" target="_blank">
+          <i class="fa fa-twitter w3-hover-opacity w3-xxlarge"></i>
+        </a>
+        </div>
+      </div>
+
+
+      <a href="https://www.instagram.com/kata.housee?igsh=MXZsejB4cmN6OGJwNQ==" target="_blank">
+      <button style="padding: 12px 24px; background:#ff5381; color:white; border:none; border-radius:10px; cursor:pointer;">
+        <b>Send Us a DM!!</b>
+      </button>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Footer -->
+<footer class="w3-bottom" style="background: #464697 ; opacity: 0.92; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 20px rgba(0,0,0,0.1);padding: 0px 15px; display: flex;">
+  <div class="copyright" style="color: white" >© KATA HOUSE STUDIO.</div>
+</footer>
+
+<script>
+
+function toggleProductMenu() {
+  document.getElementById("productDropdown").classList.toggle("w3-hide");
+}
+
+// Toggle sidebar
+var mySidebar = document.getElementById("mySidebar");
+function w3_open() { if (mySidebar.style.display === 'block') { mySidebar.style.display = 'none'; } else { mySidebar.style.display = 'block'; } }
+function w3_close() { mySidebar.style.display = "none"; }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticker Shop</title>
+</head>
+
+<body>
+  
+  <div class="img-wrapper img">
+    <img src="Logotype outline small.png" alt="">
+  </div>
+
+  <div class="container">
+    <a id="back-link" href="page product.html"><button class="close-button">X</button></a>
+    <h1 id= "title">Sticker Pack 1</h1>
+    <img id="image" src="" alt="" />
+    <p><strong>Price:</strong><span id="price"> $5.00 </span></p>
+    <p><strong>Description:</strong><span id="desc"> A cute sticker pack featuring original characters.</span></p>
+    <p><strong>Specifications:</strong></p>
+    <ul id="specs">
+      <li>Glossy vinyl material</li>
+      <li>Waterproof and fade‑resistant</li>
+      <li>Set of 6 stickers</li>
+    </ul>
+    <div class="buy-wrapper">
+  <a href="https://www.instagram.com/kata.housee?igsh=MXZsejB4cmN6OGJwNQ==" target="_blank">
+    <button class="buy"><b>Send Us a DM!!</b></button>
+  </a>
+</div>
+
+  </div>
+
+  <section class="recommendation-section">
+    <h2>You May Also Like...</h2>
+    
+    <div class="carousel-container">
+      <button class="nav-button left-button" onclick="scrollCarousel('prev')">&#10094;</button>
+      
+      <div class="carousel-viewport">
+        <div class="recommendation-grid" id="recommendation-grid">
+          
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 2</p>
+          </div>
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 3</p>
+          </div>
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 4</p>
+          </div>
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 5</p>
+          </div>
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 6</p>
+          </div>
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 7</p>
+          </div>
+          <div class="recommendation-card" id="recommendation-grid">
+            <div class="card-img">
+              <img src="ganci aigis.png" alt="Keychain – Aigis">
+            </div>
+            <p>Sticker Pack 2</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="nav-button right-button" onclick="scrollCarousel('next')">&#10095;</button>
+    </div>
+  </section>
+
+<script>
+/* ===== DATA PRODUK ===== */
+const products = {
+  ado: {
+    type: "artprint",
+    title: "Artprint – Ado",
+    img: "ado new jpg (1).jpg",
+    price: " A4 25k / A5 15k",
+    desc: " Usse usse ussewa!!!",
+    specs: [
+      "Size A4 / A5",
+      "210 gsm paper",
+    ]
+  },
+  frieren: {
+    type: "artprint",
+    title: "Artprint – Frieren",
+    img: "frieren jpg jog.jpg",
+    price: " A4 25k / A5 15k",
+    desc: " Just an elf strolling and enjoying the fresh air.",
+    specs: [
+      "Size A4 / A5",
+      "210 gsm paper",
+    ]
+  },
+  reze: {
+    type: "artprint",
+    title: "Artprint – Reze",
+    img: "reze mrh 3.jpg",
+    price: " A4 25k / A5 15k",
+    desc: " mmmmmmm he he he.",
+    specs: [
+      "Size A4 / A5",
+      "210 gsm paper",
+    ]
+  },
+  aigis: {
+    type: "keychain",
+    title: "Keychain – Aigis (P3)",
+    img: "ganci aigis.png",
+    price: "30k",
+    desc: "CLANK CLANK CLANK!!",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  tachyon: {
+    type: "keychain",
+    title: "Keychain – Tachyon",
+    img: "ganci tachyon.png",
+    price: "30k",
+    desc: "Ho ho what a beautiful muscle!",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  adoo: {
+    type: "keychain",
+    title: "Keychain – Ado",
+    img: "ganci adoo.png",
+    price: "30k",
+    desc: "I'M 23 YEARS OLD NOW!.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  sw: {
+    type: "keychain",
+    title: "Keychain – Special Week",
+    img: "ganci sw.png",
+    price: "30k",
+    desc: "I will be Japan's best umamusume.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  mio: {
+    type: "keychain",
+    title: "Keychain – Mio (K-ON)",
+    img: "ganci mio.png",
+    price: "30k",
+    desc: "GOATED BASSIST.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  gs: {
+    type: "keychain",
+    title: "Keychain – Gold Ship",
+    img: "ganci gs.png",
+    price: "30k",
+    desc: " Anything but train.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  haru: {
+    type: "keychain",
+    title: "Keychain – Haru",
+    img: "ganci haru.png",
+    price: "30k",
+    desc: "Ganbarimasu.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  yui: {
+    type: "keychain",
+    title: "Keychain – Yui (K-ON)",
+    img: "ganci yui.png",
+    price: "30k",
+    desc: "Fun things are fun!!",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  makoto: {
+    type: "keychain",
+    title: "Keychain – Makoto (P3)",
+    img: "ganci makoto.png",
+    price: "30k",
+    desc: "RIP.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  oguri: {
+    type: "keychain",
+    title: "Keychain – Oguri",
+    img: "ganci oguri.png",
+    price: "30k",
+    desc: " Do you have any carrots?.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "clasp padlock silver",
+      "2 sided artwork",
+      "1 sided acrylic"
+    ]
+  },
+  ffrieren: {
+    type: "sticker",
+    title: "Sticker Pack – Frieren",
+    img: "stcikerpack ffrieren.jpg",
+    price: "10k",
+    desc: " A pack of frieren sticker to decorate your stuff!.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "Glossy vinyl finish",
+      "Waterproof and fade-resistant",
+      "Set of 4 stickers"
+    ]
+  },
+  BOCHI: {
+    type: "sticker",
+    title: "Sticker Pack – Bocchi",
+    img: "stickerpack BOCHI.jpg",
+    price: "10k",
+    desc: " Just the member of Kessoku Band chilling, and you can join too!.",
+
+    imgMaxWidth: "400px",   // ⬅ batas lebar
+    imgMaxHeight: "400px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "Glossy vinyl finish",
+      "Waterproof and fade-resistant",
+      "Set of 4 stickers"
+    ]
+  },
+  miku: {
+    type: "button-pins",
+    title: "Button Pin – Miku",
+    img: "miku_4.4cm.png",
+    price: "10k",
+    desc: " A Miku a day keeps you happy all day",
+
+    imgMaxWidth: "250px",   // ⬅ batas lebar
+    imgMaxHeight: "250px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "5,8cm",
+      "Glossy finish",
+      
+    ]
+  },
+  teto: {
+    type: "button-pins",
+    title: "Button Pin – Teto",
+    img: "teto_4.4cm.png",
+    price: "10k",
+    desc: " PEAR.",
+
+    imgMaxWidth: "250px",   // ⬅ batas lebar
+    imgMaxHeight: "250px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "5,8cm",
+      "Glossy finish",
+    ]
+  },
+  neru: {
+    type: "button-pins",
+    title: "Button Pin – Neru",
+    img: "neru_4.4cm.png",
+    price: "10k",
+    desc: " New phone who dis.",
+
+    imgMaxWidth: "250px",   // ⬅ batas lebar
+    imgMaxHeight: "250px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+     "5,8cm",
+      "Glossy finish",
+    ]
+  },
+  rin: {
+    type: "button-pins",
+    title: "Button Pin – Rin",
+    img: "rin_4.4cm.png",
+    price: "10k",
+    desc: " I'm definitly rin!.",
+
+    imgMaxWidth: "250px",   // ⬅ batas lebar
+    imgMaxHeight: "250px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+      "5,8cm",
+      "Glossy finish",
+    ]
+  },
+  len: {
+    type: "button-pins",
+    title: "Button Pin – Len",
+    img: "len_4.4cm.png",
+    price: "10k",
+    desc: " I'm definitly Len.",
+
+    imgMaxWidth: "250px",   // ⬅ batas lebar
+    imgMaxHeight: "250px",  // ⬅ batas tinggi (opsional)
+
+    specs: [
+     "5,8cm",
+      "Glossy finish",
+    ]
+  },
+};
+
+const grid = document.getElementById("recommendation-grid");
+  
+
+function buildCarousel() {
+  grid.innerHTML = "";
+
+  const currentKey = sessionStorage.getItem("selectedProduct");
+  const currentType = products[currentKey]?.type;
+
+  const sameType = [];
+  const otherType = [];
+
+  for (const key in products) {
+    if (key === currentKey) continue;
+
+    if (products[key].type === currentType) {
+      sameType.push(key);
+    } else {
+      otherType.push(key);
+    }
+  }
+
+  function loadProduct(key) {
+  const p = products[key];
+
+  document.getElementById("title").innerText = p.title;
+  document.getElementById("image").src = p.img;
+  document.getElementById("price").innerText = p.price;
+  document.getElementById("desc").innerText = p.desc;
+
+  const specs = document.getElementById("specs");
+  specs.innerHTML = "";
+  p.specs.forEach(s => {
+    const li = document.createElement("li");
+    li.innerText = s;
+    specs.appendChild(li);
+  });
+}
+
+
+  const shuffle = arr => arr.sort(() => 0.5 - Math.random());
+
+  const selected = [
+    ...shuffle(sameType),
+    ...shuffle(otherType)
+  ].slice(0, 7);
+
+  selected.forEach(key => {
+    const p = products[key];
+
+    const card = document.createElement("div");
+card.className = "recommendation-card";
+
+card.classList.add(p.type); 
+
+
+    const imgWrap = document.createElement("div");
+    imgWrap.className = "card-img";
+
+    const img = document.createElement("img");
+    img.src = p.img;
+    img.alt = p.title;
+
+    imgWrap.appendChild(img);
+
+    const title = document.createElement("p");
+    title.innerText = p.title;
+
+    card.addEventListener("click", () => {
+    sessionStorage.setItem("selectedProduct", key);
+
+  // render ulang isi produk
+    loadProduct(key);
+
+  // scroll ke atas
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+
+    card.appendChild(imgWrap);
+    card.appendChild(title);
+    grid.appendChild(card);
+  });
+}
+
+
+/* ===== AMBIL PILIHAN ===== */
+const key = sessionStorage.getItem("selectedProduct") || "ado";
+const p = products[key];
+
+buildCarousel();
+
+/* ===== INJECT ISI ===== */
+document.getElementById("title").innerText = p.title;
+const imgEl = document.getElementById("image");
+
+imgEl.src = p.img;
+
+/* RESET dulu biar produk lain normal */
+imgEl.style.maxWidth = "100%";
+imgEl.style.maxHeight = "none";
+
+/* KHUSUS kalau ada limit */
+if (p.imgMaxWidth) {
+  imgEl.style.maxWidth = p.imgMaxWidth;
+}
+
+if (p.imgMaxHeight) {
+  imgEl.style.maxHeight = p.imgMaxHeight;
+}
+
+document.getElementById("price").innerText = p.price;
+document.getElementById("desc").innerText = p.desc;
+
+const specs = document.getElementById("specs");
+specs.innerHTML = "";
+p.specs.forEach(s => {
+  const li = document.createElement("li");
+  li.innerText = s;
+  specs.appendChild(li);
+});
+
+const backLink = document.getElementById("back-link");
+
+if (p.type === "keychain") {
+  backLink.href = "page product.html#keychain";
+} 
+else if (p.type === "sticker") {
+  backLink.href = "page product.html#stickers";
+}
+else if (p.type === "button-pins") {
+  backLink.href = "page product.html#button-pins";
+}
+  else {
+  backLink.href = "page product.html#work";
+}
+
+/* ===== SIMPAN PILIHAN ===== */
+function selectProduct(key) {
+  sessionStorage.setItem("selectedProduct", key);
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('recommendation-grid');
+  let autoScroll;
+
+  function getStep() {
+    return window.innerWidth <= 380 ? 1 : 2;
+  }
+
+  function scrollCarousel(direction) {
+    const card = grid.querySelector('.recommendation-card');
+    if (!card) return;
+
+    const gap = 20;
+    const move = (card.offsetWidth + gap) * getStep();
+
+    if (direction === 'next') {
+      if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 5) {
+        grid.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        grid.scrollBy({ left: move, behavior: 'smooth' });
+      }
+    }
+
+    if (direction === 'prev') {
+      if (grid.scrollLeft <= 0) {
+        grid.scrollTo({ left: grid.scrollWidth, behavior: 'smooth' });
+      } else {
+        grid.scrollBy({ left: -move, behavior: 'smooth' });
+      }
+    }
+  }
+
+
+  /* expose ke HTML onclick */
+  window.scrollCarousel = scrollCarousel;
+
+  /* === AUTO SCROLL === */
+  function startAutoScroll() {
+    stopAutoScroll();
+    autoScroll = setInterval(() => scrollCarousel('next'), 3000);
+  }
+
+  function stopAutoScroll() {
+    clearInterval(autoScroll);
+  }
+
+  /* pause saat interaksi */
+  grid.addEventListener('mouseenter', stopAutoScroll);
+  grid.addEventListener('mouseleave', startAutoScroll);
+  grid.addEventListener('touchstart', stopAutoScroll);
+  grid.addEventListener('touchend', startAutoScroll);
+
+  window.addEventListener('resize', () => {
+    grid.scrollTo({ left: 0, behavior: 'auto' });
+  });
+
+  startAutoScroll();
+});
+</script>
+
+<style>
+
+  /* --- GLOBAL RESETS --- */
+  * { box-sizing: border-box; }
+  body { 
+    font-family: Arial, sans-serif; 
+    background: #f7f7f7; 
+    margin: 0; 
+    padding: 20px; 
+    overflow-x: hidden; /* Prevent horizontal scroll on body */
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { text-decoration: none; color: black; }
+  h1 { text-align: center; }
+
+  .buy-wrapper {
+  display: flex;
+  justify-content: flex-end; /* KANAN */
+  margin-top: 20px;
+}
+
+.buy {
+  padding: 12px 24px;
+  background: #ff5381;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+
+  /* --- PRODUCT CONTAINER --- */
+  .container { 
+    width: 100%; 
+    max-width: 700px; 
+    margin: 0 auto; 
+    background: white; 
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+  }
+  .container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0px; /* border img dalam aaaaaa */
+  margin: 0 auto; /* biar center */
+}
+  
+  .close-button { background: none; border: none; color: #ff5381; font-size: 30px; font-weight: bold; cursor: pointer; }
+
+  /* --- CAROUSEL LAYOUT --- */
+  .recommendation-section {
+    width: 100%;
+    max-width: 700px; /* Matches container */
+    margin: 60px auto;
+  }
+
+  .card-img {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffff; /* biar sudut kelihatan */
+}
+
+/* DEFAULT */
+.card-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.recommendation-card.artprint .card-img img {
+  object-fit: cover;
+}
+
+.recommendation-card.keychain .card-img img {
+  object-fit: contain;
+}
+
+
+
+  .img-wrapper {display: flex; justify-content: center; margin-bottom: 30px}
+
+  .img-wrapper img {width: 300px; max-width: 80%; height: auto;}
+
+  .carousel-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 10px; 
+    cursor: pointer;
+  }
+
+  /* The Viewport: This clips the content */
+  .carousel-viewport {
+    width: 100%;
+    overflow: hidden; /* Hides the cards that are off-screen */
+    flex: 1; /* Takes up all space between buttons */
+  }
+
+  /* The Grid: This holds the cards in a row */
+  .recommendation-grid {
+    display: flex;
+    gap: 20px;
+    padding: 10px 5px; 
+    overflow-x: auto; 
+    scroll-behavior: smooth;
+    width: 100%; /* FIXES SQUISHED CARDS */
+    
+    /* Hide Scrollbars */
+    -ms-overflow-style: none;
+    scrollbar-width: none; 
+  }
+  .recommendation-grid::-webkit-scrollbar { display: none; }
+
+  /* --- CARDS (DEFAULT DESKTOP: 3 CARDS) --- */
+  .recommendation-card {
+    background: white;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    
+    /* (100% / 3) - gap adjustment */
+    flex: 0 0 calc(50% - 14px); 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .recommendation-card img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  /* --- BUTTONS --- */
+  .nav-button {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    flex-shrink: 0; 
+    z-index: 10;
+  }
+  .nav-button:hover { background: rgba(0, 0, 0, 0.8); 
+
+  }
+
+  #price {
+  font-weight: bold;
+  font-size: 22px;
+  color: #464697; /* opsional */
+  margin-left: 5px;
+}
+
+
+  /* --- MOBILE RESPONSIVENESS (Generic Mobile) --- */
+  @media (max-width: 600px) {
+    body { padding: 20px; }
+
+    .buy-wrapper {
+    justify-content: center; /* TENGAH khusus mobile */
+  }
+
+    .img-wrapper img {width: 150px}
+
+    .close-button {font-size: 20px
+    }
+
+    h1 {font-size: 25px}
+    
+    .container {
+      padding: 15px;
+      width: 100%;
+      min-width: 0; 
+    }
+
+    .recommendation-section { padding: 0; width: 100%; }
+
+    /* Show ~2 cards on standard mobile */
+    .recommendation-card {
+      flex: 0 0 calc(50% - 10px); 
+    }
+    
+    .nav-button { width: 30px; height: 30px; font-size: 16px; }
+  }
+
+  /* --- GALAXY FOLD / NARROW SCREEN FIX --- */
+  @media (max-width: 380px) {
+
+
+     .img-wrapper img {
+    width: 150px;
+  }
+    /* Shows exactly 1 card at a time */
+    .recommendation-card {
+      flex: 0 0 100%; 
+    }
+
+  }
+</style>
+
+</body>
+</html>
